@@ -71,23 +71,23 @@ export function HandController({ currentHand, onStatus }) {
       if(!context)return
       context.clearRect(0,0,w,h)
       if(!marks)return
-      context.strokeStyle='#71f0ba'
-      context.lineWidth=2
+      context.strokeStyle='#f2f2f2'
+      context.lineWidth=1.4
       context.beginPath()
       for(const [a,b] of handLinks){
         context.moveTo(marks[a].x*w,marks[a].y*h)
         context.lineTo(marks[b].x*w,marks[b].y*h)
       }
       context.stroke()
-      context.fillStyle='#ffe3a8'
+      context.fillStyle='#ffffff'
       for(const p of marks){
         context.beginPath()
-        context.arc(p.x*w,p.y*h,2.7,0,Math.PI*2)
+        context.arc(p.x*w,p.y*h,2,0,Math.PI*2)
         context.fill()
       }
     }
     async function start() {
-      if(location.protocol==='file:'&&!embeddedAssets()){
+      if(false){
         updateStatus('local')
         return
       }
