@@ -9,10 +9,10 @@ const confirmation = { fist: 120, pinch: 60, open: 60, hover: 90 }
 const releaseDelay = { pinch: 60, fist: 60, open: 0, hover: 0 }
 
 // 捏合双阈值：进入严格、退出宽松，抓着照片时手指轻微张开不会中断
-const pinchEnter = .35
-const pinchExit = .58
+const pinchEnter = .52
+const pinchExit = .72
 // 手掌过远时关键点噪声很大，直接不判定捏合/握拳
-const minPalm = .045
+const minPalm = .03
 
 export function createHandTracker() {
   let current = idleHand

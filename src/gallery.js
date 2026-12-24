@@ -242,10 +242,24 @@ export function makeGallery(reduce, renderer) {
       const nearAnchor = anchor.distanceTo(pointer) < .2
       if (!nearAnchor || holdClock - lastHitAt > .18) hovered = null
     }
-    if (input.pinch && hovered && !grabbed) {
-      grabbed = hovered
+    if (input.pinch && !grabbed) {
+      // 捏合时没正好悬停在相框上，就抓离指尖最近的相框
+      let nearest = hovered, best = .5
+      if (!nearest) {
+        root.updateWorldMatrix(true, true)
+        const v = new T.Vector3()
+        for (const card of cards.values()) {
+          card.group.getWorldPosition(v).project(camera)
+          if (v.z > 1) continue
+          const d = Math.hypot(v.x - input.x, v.y - input.y)
+          if (d < best) { best = d; nearest = card.id }
+        }
+      }
+      if (nearest) {
+      grabbed = nearest
       grabbedByHand = Boolean(input.hand)
       pinchLostAt = null
+      }
     }
     const selection = tapped || grabbed || hovered
     if (selection && selection !== selected && !reduce) cards.get(selection).flipTime = 0
