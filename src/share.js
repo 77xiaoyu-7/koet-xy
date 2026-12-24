@@ -1,4 +1,4 @@
-const endpoint = 'https://aurora-gift.xiaoyi-yibao.workers.dev'
+const endpoint = location.hostname.endsWith('pages.dev')||location.hostname==='koet-xy.us.ci' ? '/api/gift' : 'https://aurora-gift.xiaoyi-yibao.workers.dev'
 const MAX_PHOTO_CHARS = 900 * 1024
 const MAX_AUDIO_BYTES = 5 * 1024 * 1024
 

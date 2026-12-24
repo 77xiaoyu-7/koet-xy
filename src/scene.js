@@ -125,6 +125,9 @@ export function createWorld(element, options) {
   let initialPosition=false
   const controls=new OrbitControls(camera,renderer.domElement)
   controls.enablePan=false
+  controls.enableZoom=true
+  controls.zoomSpeed=1.6
+  controls.touches={ONE:0,TWO:3}
   controls.enableDamping=!reduce
   controls.dampingFactor=.085
   controls.minDistance=8
