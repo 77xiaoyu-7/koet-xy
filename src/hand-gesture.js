@@ -1,4 +1,4 @@
-export const idleHand = { x: .5, y: .5, present: false, gesture: 'idle' }
+export const idleHand = { x: .5, y: .5, present: false, gesture: 'idle', spin: 0 }
 
 const fingers = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]]
 const trackingGraceMs = 700
@@ -24,6 +24,7 @@ export function createHandTracker() {
   let missingFrames = 0
   let gap = null
   let palmSize = null
+  let palmSide = 0, sideCandidate = 0, sideSince = 0, spinCount = 0, lastSpinAt = -Infinity
 
   return (marks, aspect, now, worldMarks) => {
     if (!marks) {
@@ -96,6 +97,14 @@ export function createHandTracker() {
       if (enoughFrames && now - candidateSince >= confirmation[next]) gesture = next
     }
 
+    // 手掌翻到手背（或反过来）：腕→食指根 与 腕→小指根 叉积符号翻转
+    const cross = (marks[5].x - marks[0].x) * (marks[17].y - marks[0].y) - (marks[5].y - marks[0].y) * (marks[17].x - marks[0].x)
+    const side = Math.abs(cross) > .004 ? Math.sign(cross) : 0
+    if (side && side !== sideCandidate) { sideCandidate = side; sideSince = now }
+    if (side && now - sideSince > 280) {
+      if (palmSide && side !== palmSide && now - lastSpinAt > 1200) { spinCount++; lastSpinAt = now }
+      palmSide = side
+    }
     const x = Math.min(1, Math.max(0, 1 - marks[8].x))
     const y = Math.min(1, Math.max(0, marks[8].y))
     const smoothing = current.present && current.gesture !== 'fist' ? .38 : 1
@@ -104,6 +113,7 @@ export function createHandTracker() {
       y: current.y + (y - current.y) * smoothing,
       present: true,
       gesture,
+      spin: spinCount,
     }
     return current
   }
