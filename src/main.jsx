@@ -303,7 +303,7 @@ function App() {
     return ()=>{cancelled=true;world.current?.dispose();world.current=null}
   },[revealing])
   useEffect(()=>{
-    const id=new URLSearchParams(location.search).get('gift')
+    const id=new URLSearchParams(location.search).get('gift')||new URLSearchParams(location.hash.slice(1)).get('gift')
     if(!id)return
     let cancelled=false
     setGiftState('loading')

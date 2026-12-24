@@ -92,7 +92,7 @@ export async function createShareLink({ name, message, removed, photos, audioFil
     onAudioProgress?.('')
   }
 
-  return { id: result.id, hasAudio, url: `${location.origin}${location.pathname}?gift=${result.id}` }
+  return { id: result.id, hasAudio, url: `${location.origin}${location.pathname}#gift=${result.id}` }
 }
 
 async function fetchWithRetry(url, attempts = 3) {
