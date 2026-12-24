@@ -144,6 +144,7 @@ export function makeGallery(reduce, renderer) {
       card.art.material.dispose()
       cards.delete(id)
     }
+    nextPosition = cards.size
     for (const item of items) {
       if (cards.has(item.id)) continue
       const index = nextPosition++
