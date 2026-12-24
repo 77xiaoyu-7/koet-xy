@@ -4,9 +4,9 @@ const fingers = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]]
 const trackingGraceMs = 700
 
 // 进入某手势需要持续的时间；只做最小限度的去抖，保证跟手
-const confirmation = { fist: 120, pinch: 60, open: 60, hover: 90 }
+const confirmation = { fist: 120, pinch: 60, open: 0, hover: 60 }
 // 只在离开捏合/握拳时保留短暂容错，其余切换立即响应
-const releaseDelay = { pinch: 60, fist: 60, open: 0, hover: 0 }
+const releaseDelay = { pinch: 0, fist: 60, open: 0, hover: 0 }
 
 // 捏合双阈值：进入严格、退出宽松，抓着照片时手指轻微张开不会中断
 const pinchEnter = .52

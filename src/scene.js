@@ -233,7 +233,7 @@ export function createWorld(element, options) {
     controls.update()
     const current=hand.current
     const control=current.present && !mouse.pinch
-      ? {x:current.x*2-1,y:1-current.y*2,active:current.gesture!=='fist',pinch:current.gesture==='pinch',hand:true}
+      ? {x:current.x*2-1,y:1-current.y*2,active:current.gesture!=='fist',pinch:current.gesture==='pinch',open:current.gesture==='open',hand:true}
       : mouse
     const handBurst=current.present && (current.gesture==='pinch'||current.gesture==='open')
     const burst=mouse.pinch || handBurst

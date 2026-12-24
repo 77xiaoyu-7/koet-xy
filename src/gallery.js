@@ -271,7 +271,7 @@ export function makeGallery(reduce, renderer) {
       root.worldToLocal(preview)
     }
 
-    const movement = 1 - Math.exp(-dt * 5.6)
+    const movement = 1 - Math.exp(-dt * (selected ? 5.6 : 10))
     const alignment = 1 - Math.exp(-dt * 9)
     for (const card of cards.values()) {
       const active = card.id === selected
@@ -282,7 +282,7 @@ export function makeGallery(reduce, renderer) {
       desiredRotation.copy(facing).multiply(pitch.setFromAxisAngle(up, tilt))
       card.group.position.lerp(desired, movement)
       card.group.quaternion.slerp(desiredRotation, alignment)
-      card.group.scale.setScalar(T.MathUtils.damp(card.group.scale.x, active ? 1.3 : .87, 5.6, dt))
+      card.group.scale.setScalar(T.MathUtils.damp(card.group.scale.x, active ? 1.3 : .87, active ? 5.6 : 10, dt))
 
       if (card.flipTime < 1) {
         card.flipTime = Math.min(1, card.flipTime + dt / .76)
