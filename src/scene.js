@@ -226,7 +226,7 @@ export function createWorld(element, options) {
   function tick(now) {
     if(disposed)return
     frameId=requestAnimationFrame(tick)
-    if(prev!==null&&now-prev<1000/60)return
+    if(prev!==null&&now-prev<1000/120)return
     const dt=prev===null?1/60:Math.min(.14,Math.max(0,(now-prev)/1000))
     prev=now
     if(!reduce)time+=dt
