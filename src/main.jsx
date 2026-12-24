@@ -419,12 +419,7 @@ function App() {
             {displayName?<><strong>{displayName}</strong>，{displayMessage}</>:displayMessage}
           </p>
           <div className="hero-actions">
-            <Countdown/>
-            {giftActive
-              ?<button type="button" className="name-button" onClick={()=>location.assign(location.pathname)}>
-                <Gift size={13}/>我也要做一棵<ArrowUpRight size={12} className="name-arrow"/>
-              </button>
-              :<button type="button" className="name-button" onClick={()=>setPanel('name')}>
+            {!giftActive&&<button type="button" className="name-button" onClick={()=>setPanel('name')}>
                 <PenLine size={13}/>{name?'编辑祝福':'定制祝福'}<ArrowUpRight size={12} className="name-arrow"/>
               </button>}
           </div>

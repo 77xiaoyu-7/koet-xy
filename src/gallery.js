@@ -268,7 +268,7 @@ export function makeGallery(reduce, renderer) {
 
     root.getWorldQuaternion(facing).invert().multiply(camera.quaternion)
     if (selected) {
-      preview.set(.10, -.14, -5.4).applyQuaternion(camera.quaternion).add(camera.position)
+      preview.set(0, 0, camera.aspect < 1 ? -7.4 : -5.4).applyQuaternion(camera.quaternion).add(camera.position)
       root.worldToLocal(preview)
     }
 
