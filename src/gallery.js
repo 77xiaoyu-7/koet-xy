@@ -244,7 +244,7 @@ export function makeGallery(reduce, renderer) {
     }
     if (input.pinch && !grabbed) {
       // 捏合时没正好悬停在相框上，就抓离指尖最近的相框
-      let nearest = hovered, best = .5
+      let nearest = hovered, best = .42
       if (!nearest) {
         root.updateWorldMatrix(true, true)
         const v = new T.Vector3()

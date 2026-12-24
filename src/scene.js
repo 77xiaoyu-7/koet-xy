@@ -163,7 +163,7 @@ export function createWorld(element, options) {
     composer.addPass(bloom)
     composer.addPass(output)
   }
-  let mode='tree', frameId=0, prev=null, time=0, spread=0, floating=0, level=0, pixels=1, burstWidth=1, status='', disposed=false
+  let mode='tree', frameId=0, prev=null, time=0, spread=0, floating=0, level=0, pixels=1, burstWidth=1, status='', disposed=false, lastSpin=0, spinLeft=0
   const mouse={x:0,y:0,active:false,pinch:false}
   let activePointer=null
   const surface=renderer.domElement
@@ -242,6 +242,8 @@ export function createWorld(element, options) {
     if(!burst && spread<.0007)spread=0
     floating=fit(floating,mode==='float'?1:0,2.8,dt)
     level=fit(level,audio.current,6,dt)
+    if(current.present && current.spin!==undefined && current.spin!==lastSpin){lastSpin=current.spin;spinLeft=Math.PI*2}
+    if(spinLeft>0){const step=Math.min(spinLeft,Math.max(dt*2.2,spinLeft*dt*3.4));tree.root.rotation.y+=step;spinLeft-=step}
     tree.frame({time,dt,spread,burstWidth,floating,audio:level,pixels,reduce})
     snow.material.uniforms.time.value=time
     snow.material.uniforms.pixels.value=pixels
